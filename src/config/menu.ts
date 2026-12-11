@@ -1,4 +1,4 @@
-// 系统完整菜单配置（泓盈会员管理系统）- 线上恢复版
+// 系统完整菜单配置（泓盈商管运营系统）- 线上恢复版
 export interface MenuItem {
   title: string
   path: string

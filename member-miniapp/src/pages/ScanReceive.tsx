@@ -163,7 +163,7 @@ export default function ScanReceive() {
           </div>
         </div>
 
-        <div className="footer-tip">活动主办方：泓盈会员系统 · 领券后请在有效期内使用</div>
+        <div className="footer-tip">活动主办方：泓盈商管运营系统 · 领券后请在有效期内使用</div>
 
         <style>{`
           .scan-receive { min-height: 100vh; background: linear-gradient(135deg,#f5f3ff 0%,#f8fafc 100%); display:flex; flex-direction:column; align-items:center; padding:40px 20px; font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif; }

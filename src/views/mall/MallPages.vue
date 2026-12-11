@@ -496,7 +496,7 @@ function downloadPoster() {
 
   ctx.fillStyle = '#94A3B8'
   ctx.font = '12px "Microsoft YaHei", sans-serif'
-  ctx.fillText('泓盈会员系统 · 推广海报', W / 2, 765)
+  ctx.fillText('泓盈商管运营系统 · 推广海报', W / 2, 765)
 
   triggerDownload(c.toDataURL('image/png'), `推广海报_${currentPageName.value}.png`)
   ElMessage.success('海报已下载')

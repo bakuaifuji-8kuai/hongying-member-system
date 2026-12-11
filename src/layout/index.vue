@@ -4,7 +4,7 @@
     <el-aside :width="isCollapse ? '64px' : '220px'" class="layout-aside">
       <div class="logo-container">
         <el-icon class="logo-icon"><Lightning /></el-icon>
-        <span v-show="!isCollapse" class="logo-text">泓盈会员</span>
+        <span v-show="!isCollapse" class="logo-text">泓盈商管运营</span>
       </div>
       <el-scrollbar class="menu-scrollbar">
         <el-menu

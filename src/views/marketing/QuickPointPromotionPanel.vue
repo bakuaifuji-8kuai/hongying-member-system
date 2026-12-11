@@ -254,7 +254,7 @@ async function drawPoster() {
     }
 
     ctx.textAlign = 'right'
-    ctx.fillText('© 泓盈会员系统', W - 48, H - 48)
+    ctx.fillText('© 泓盈商管运营系统', W - 48, H - 48)
     ctx.globalAlpha = 1
   } catch (e: any) {
     console.error('drawPoster error:', e)

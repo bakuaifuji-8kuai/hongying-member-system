@@ -2,7 +2,7 @@
   <div class="page-container">
     <div class="page-header">
       <h2 class="page-title">项目概况</h2>
-      <p class="page-subtitle">泓盈会员系统 v2.0 项目概述</p>
+      <p class="page-subtitle">泓盈商管运营系统 v2.0 项目概述</p>
     </div>
 
     <el-row :gutter="12" class="stat-row">
