@@ -1,1 +1,0 @@
-import{A as p}from"./AppCategory-DKlN9Eld.js";import{f as o}from"./appConfig-BzxqXShi.js";import{d as r,o as e,g as a,M as t}from"./index-C-GkZazG.js";/* empty css               *//* empty css                */const d=r({__name:"AppVipRecord",setup(s){return(m,n)=>(e(),a(p,{apps:t(o)},null,8,["apps"]))}});export{d as default};
