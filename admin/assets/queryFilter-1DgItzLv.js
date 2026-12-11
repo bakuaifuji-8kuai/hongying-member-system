@@ -1,1 +1,0 @@
-import{aN as i,r as l}from"./index-CwY8gixv.js";const s=i("queryFilter",()=>{const r=l({from:null,filters:{},targetPath:void 0});function e(t,a,n){r.value={from:t,filters:a,targetPath:n}}function o(){r.value={from:null,filters:{},targetPath:void 0}}function u(t){return r.value.from===t}return{state:r,set:e,clear:o,isFrom:u}});export{s as u};
