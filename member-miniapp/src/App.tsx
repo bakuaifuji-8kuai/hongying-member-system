@@ -1,5 +1,5 @@
 import { HashRouter, Routes, Route, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { lazy, useState, useEffect } from 'react'
+import { useState, useEffect, type ReactNode } from 'react'
 import { Home as HomeIcon, Coins, Ticket, Crown, User, ChevronLeft, ShoppingBag } from 'lucide-react'
 import { getToken, demoLogin } from './services/request'
 import Login from './pages/Login'
@@ -111,7 +111,7 @@ function TabBar() {
   const navigate = useNavigate()
   const current = '/' + location.pathname.split('/')[1]
   // 用一个 tick 强制响应 localStorage 变化
-  const [tabTick, setTabTick] = useState(0)
+  const [, setTabTick] = useState(0)
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
       if (e.key === LS_TAB_KEY) setTabTick(t => t + 1)
@@ -194,17 +194,19 @@ function SubLayout() {
   )
 }
 
-function ProtectedRoute() {
+function ProtectedRoute({ children }: { children?: ReactNode }) {
   const token = getToken()
+  // children 直接包裹（如 /search）时渲染 children；嵌套路由时渲染 Outlet
+  const render = children !== undefined ? <>{children}</> : <Outlet />
   if (!token) {
     // 未标记主动退出时，自动以演示会员身份登录，免登录直达（在线静态托管/本地演示）
     if (!localStorage.getItem('capp-demo-logout')) {
       demoLogin()
-      return <Outlet />
+      return render
     }
     return <Navigate to="/login" replace />
   }
-  return <Outlet />
+  return render
 }
 
 export default function App() {

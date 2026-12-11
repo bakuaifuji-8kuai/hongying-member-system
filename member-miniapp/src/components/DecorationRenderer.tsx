@@ -15,24 +15,23 @@ import React from 'react'
 import { Swiper, Popup, Toast } from 'antd-mobile'
 import {
   ChevronRight, ChevronDown, Ticket, MapPin, User, Coins, Crown, Search, Bell,
-  Play, Zap, Timer, Gift, ParkingCircle, Car, Sparkles, Building2,
+  Play, Zap, Gift, ParkingCircle, Car, Sparkles, Building2,
   Users, ClipboardList, Vote, Calendar, UserPlus, Heart, Headphones,
   Settings, Edit3, CalendarCheck, Percent, Award, TrendingUp, ShieldAlert,
   ShieldCheck, Wallet, Package, Star, Clock, LogOut,
-  ShoppingCart, QrCode, FileText, Store, Coffee, Home, Tag,
+  ShoppingCart, QrCode, FileText, Store, Coffee, Tag,
   ArrowUpRight, Gift as GiftBox, CreditCard, Landmark, Factory,
-  Wrench, FileSpreadsheet, CircleUserRound, Shield, Cigarette,
+  Wrench, FileSpreadsheet, CircleUserRound, Shield,
   CalendarDays, Notebook, Megaphone, PartyPopper, Users2,
   CheckCircle, BarChart3, Filter, CheckSquare, BatteryCharging,
-  LayoutGrid, MapPinned, Store as Store2, HeartHandshake, Calculator,
+  LayoutGrid,
 } from 'lucide-react'
-import { Toast } from 'antd-mobile'
 import type { DecorationComponent } from '../utils/decoration'
 import { getCurrentComplex, setCurrentComplex, getComplexList } from '../utils/decoration'
 
 /* ===================== ICON_MAP — 图标名 → lucide 组件 ===================== */
 // mock-server 装修种子里 icon 字段写 lucide 名字字符串，这里映射到真实组件
-const ICON_MAP: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
+const ICON_MAP: Record<string, React.ComponentType<any>> = {
   // 通用
   MapPin, Search, ChevronRight, Bell, User, Crown, Coins, Ticket, Gift, Star,
   // 停车场/出行
@@ -45,7 +44,7 @@ const ICON_MAP: Record<string, React.ComponentType<{ size?: number; className?: 
   ShoppingCart, Tag, Store, Coffee, FileText, CreditCard, Landmark,
   Factory, Wrench, FileSpreadsheet, CircleUserRound, CalendarDays,
   Notebook, Megaphone, PartyPopper, Users2, ArrowUpRight, GiftBox,
-  BatteryCharging, LayoutGrid, Car,
+  BatteryCharging, LayoutGrid,
 }
 
 /* ---------- 模拟数据源（装修器只配布局，商品/券/活动从这里取） ---------- */
@@ -483,7 +482,7 @@ function CompTitle({ p }: { p: any }) {
   return <div style={style} className="dr-title">{inner}</div>
 }
 
-function CompImage({ p }: { p: any }) {
+function CompImage(_props: { p: any }) {
   // 图片网格，支持多张
   return <div className="dr-image">image placeholder</div>
 }
@@ -511,7 +510,7 @@ function CompCarousel({ p }: { p: any }) {
     <div className="dr-carousel">
       <Swiper
         loop
-        autoplay={{ delay: Number(p.interval ?? 5000) }}
+        autoplay
         slideSize={100}
         style={{ borderRadius: p.cornerStyle === 'round' ? 16 : 8 }}
       >
@@ -529,7 +528,7 @@ function CompCarousel({ p }: { p: any }) {
               {/* 渐变遮罩（真实图时覆盖在上面） */}
               <div className="dr-carousel-mask" />
               <div className="dr-carousel-content">
-                <div className="dr-carousel-eyebrow">{img.eyebrow || '精选推荐'}</div>
+                <div className="dr-carousel-eyebrow">{(img as any).eyebrow || '精选推荐'}</div>
                 <div className="dr-carousel-title">{img.linkValue || '限时特惠'}</div>
                 <div className="dr-carousel-cta">立即查看 <ChevronRight size={13} /></div>
               </div>
@@ -990,7 +989,7 @@ function CompMemberInfo({ p }: { p: any }) {
   )
 }
 
-function CompParking({ p }: { p: any }) {
+function CompParking(_props: { p: any }) {
   return (
     <div className="dr-parking">
       <div className="dr-parking-head">
@@ -1011,7 +1010,7 @@ function CompParking({ p }: { p: any }) {
 /* ===================== 新增：会员装修组件 ===================== */
 
 /* ---------- memberCard：会员卡片（pageData 驱动） ---------- */
-function CompMemberCard({ p, data }: { p: any; data?: any }) {
+function CompMemberCard({ data }: { p?: any; data?: any }) {
   if (!data) {
     return (
       <div className="dr-member-card dr-skeleton">加载会员信息中...</div>
