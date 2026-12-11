@@ -31,7 +31,7 @@ export default function HelpCoupon() {
 
   async function fetchData() {
     try {
-      const d = await request.get<unknown, HelpCouponData>('/capp/help-coupon')
+      const d = await request.get<HelpCouponData>('/capp/help-coupon')
       setData(d)
     } catch (e) {
       Toast.show({ content: (e as Error).message, icon: 'fail' })

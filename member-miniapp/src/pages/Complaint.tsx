@@ -7,9 +7,14 @@
  *
  * 数据源：mock-server /v1/complaint/*（免登录演示接口）
  */
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Popup, Toast, ImageUploader } from 'antd-mobile'
+
+/** 模拟上传：演示系统无后端存储，返回本地预览地址 */
+async function mockUpload(file: File): Promise<{ url: string }> {
+  return { url: URL.createObjectURL(file) }
+}
 import {
   ChevronLeft, Store, Camera, MessageSquareWarning, CheckCircle,
   Clock, AlertTriangle, Plus,
@@ -145,7 +150,7 @@ export default function Complaint() {
     <div className="page complaint-page">
       {/* 顶栏 */}
       <div className="cp-topbar">
-        <button className="cp-back" onClick={() => navigate()} aria-label="返回">
+        <button className="cp-back" onClick={() => navigate(-1)} aria-label="返回">
           <ChevronLeft size={20} />
         </button>
         <span className="cp-title">投诉反馈</span>
@@ -222,6 +227,7 @@ export default function Complaint() {
           <div className="cp-field">
             <label className="cp-label"><Camera size={14} /> 上传图片（最多3张）</label>
             <ImageUploader
+              upload={mockUpload}
               value={fileList}
               onChange={(files) => setFileList(files.map((f) => ({ url: f.url })))}
               maxCount={3}

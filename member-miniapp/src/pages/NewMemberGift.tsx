@@ -78,7 +78,7 @@ export default function NewMemberGift() {
 
   async function fetchData() {
     try {
-      const d = await request.get<unknown, NewMemberGiftData>('/capp/new-member-gift')
+      const d = await request.get<NewMemberGiftData>('/capp/new-member-gift')
       setData(d)
     } catch {
       // 纯静态 COS 托管无真后端：礼包内容从后台配置（localStorage）实时生成

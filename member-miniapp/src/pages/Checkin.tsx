@@ -65,7 +65,7 @@ export default function Checkin() {
 
   async function fetchData() {
     try {
-      const d = await request.get<unknown, CheckinData>('/capp/checkin')
+      const d = await request.get<CheckinData>('/capp/checkin')
       setData(d)
     } catch {
       // 纯静态 COS 托管无真后端：本地生成演示数据（签到状态持久化在 localStorage）
@@ -81,7 +81,7 @@ export default function Checkin() {
     if (data?.checkedToday || loading) return
     setLoading(true)
     try {
-      const res = await request.post<unknown, { points: number; message: string }>('/capp/checkin')
+      const res = await request.post<{ points: number; message: string }>('/capp/checkin')
       Toast.show({ content: res.message, icon: 'success' })
       fetchData()
     } catch {
@@ -117,7 +117,6 @@ export default function Checkin() {
           setData(buildLocalData())
         } catch { /* ignore */ }
       },
-      action: '确定补签',
     })
   }
 

@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Phone, ShieldCheck, User, Gift, ChevronRight, Crown } from 'lucide-react'
 import { Toast } from 'antd-mobile'
-import request, { saveAuth, getToken } from '../services/request'
+import request, { saveAuth, getToken, type UserInfo } from '../services/request'
 
 export default function Register() {
   const navigate = useNavigate()
@@ -57,7 +57,7 @@ export default function Register() {
     }
     setLoading(true)
     try {
-      const result = await request.post<unknown, {
+      const result = await request.post<{
         token: string
         userInfo: UserInfo
       }>('/capp/register', { phone, code, name, inviteCode })

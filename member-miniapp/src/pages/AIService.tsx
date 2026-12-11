@@ -40,7 +40,7 @@ export default function AIService() {
     setMessages((prev) => [...prev, { role: 'user', content }])
     setInput('')
     try {
-      const res = await request.post<unknown, { reply: string; time: string }>(
+      const res = await request.post<{ reply: string; time: string }>(
         '/capp/ai-service/message',
         { message: content }
       )

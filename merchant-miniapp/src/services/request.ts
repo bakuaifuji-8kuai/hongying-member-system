@@ -2,6 +2,7 @@ import axios, { AxiosError } from 'axios'
 
 export const TOKEN_KEY = 'bapp-token'
 export const USER_KEY = 'bapp-user'
+const DEMO_LOGOUT_KEY = 'bapp-demo-logout'
 
 const request = axios.create({
   baseURL: '/v1',
@@ -101,6 +102,7 @@ export async function login(payload: LoginPayload): Promise<LoginResult> {
       }
       localStorage.setItem(TOKEN_KEY, d.token)
       localStorage.setItem(USER_KEY, JSON.stringify(userInfo))
+      localStorage.removeItem(DEMO_LOGOUT_KEY)
       return { token: d.token, userInfo }
     }
   } catch (err) {
@@ -131,6 +133,7 @@ export async function login(payload: LoginPayload): Promise<LoginResult> {
 
   localStorage.setItem(TOKEN_KEY, token)
   localStorage.setItem(USER_KEY, JSON.stringify(userInfo))
+  localStorage.removeItem(DEMO_LOGOUT_KEY)
 
   return { token, userInfo }
 }
@@ -138,6 +141,27 @@ export async function login(payload: LoginPayload): Promise<LoginResult> {
 export function logout(): void {
   localStorage.removeItem(TOKEN_KEY)
   localStorage.removeItem(USER_KEY)
+  // 标记主动退出：本次浏览器会话内不再自动演示登录（重新手动登录后解除）
+  localStorage.setItem(DEMO_LOGOUT_KEY, '1')
+}
+
+/**
+ * 演示模式自动登录：本地直接写入演示身份（海迪旗舰店），不发起网络请求。
+ * 用于在线静态托管（GitHub Pages/COS）与本地演示免登录直达首页。
+ */
+export function demoLogin(): void {
+  const userInfo: UserInfo = {
+    id: 1,
+    username: 'haidilao',
+    name: '海迪商户',
+    shopId: 1001,
+    shopName: '海迪旗舰店',
+    role: 'merchant',
+    avatar: '',
+  }
+  localStorage.setItem(TOKEN_KEY, 'mock-token-' + Date.now())
+  localStorage.setItem(USER_KEY, JSON.stringify(userInfo))
+  localStorage.removeItem(DEMO_LOGOUT_KEY)
 }
 
 export function getUserInfo(): UserInfo | null {

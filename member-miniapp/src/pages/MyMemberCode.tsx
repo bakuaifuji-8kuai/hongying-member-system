@@ -134,19 +134,17 @@ export default function MyMemberCode() {
 
         <div className="action-btns">
           <Button
-            icon={<Copy size={16} />}
             onClick={handleCopy}
             style={{ flex: 1 }}
           >
-            复制链接
+            <Copy size={16} style={{ marginRight: 4, verticalAlign: '-3px' }} /> 复制链接
           </Button>
           <Button
-            icon={<Share2 size={16} />}
             onClick={handleShare}
             style={{ flex: 1 }}
-            color="#f59e0b"
+            color="warning"
           >
-            分享给好友
+            <Share2 size={16} style={{ marginRight: 4, verticalAlign: '-3px' }} /> 分享给好友
           </Button>
         </div>
       </div>

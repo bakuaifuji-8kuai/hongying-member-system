@@ -1,6 +1,6 @@
 ﻿import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { PullToRefresh, Toast } from 'antd-mobile'
+import { PullToRefresh } from 'antd-mobile'
 import {
   CheckCircle,
   JapaneseYen,
@@ -24,6 +24,7 @@ import {
   MessageSquareWarning,
 } from 'lucide-react'
 import request, { getUserInfo } from '../services/request'
+import { DEMO_DASHBOARD } from '../services/bappFallback'
 
 interface DashboardData {
   shopName?: string
@@ -76,6 +77,7 @@ export default function Dashboard() {
   const userInfo = getUserInfo()
   const [data, setData] = useState<DashboardData | null>(null)
   const [loading, setLoading] = useState(true)
+  const [offline, setOffline] = useState(false)
   const [perms, setPerms] = useState<Permissions>({})
 
   async function fetchData() {
@@ -86,9 +88,11 @@ export default function Dashboard() {
       ])
       setData(dashRes)
       setPerms(permRes || {})
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : '数据加载失败'
-      Toast.show({ content: msg, icon: 'fail' })
+      setOffline(false)
+    } catch {
+      // 在线静态托管无后端（或网络异常）→ 回退内置演示数据，保证工作台可用
+      setData(DEMO_DASHBOARD)
+      setOffline(true)
     } finally {
       setLoading(false)
     }
@@ -126,6 +130,10 @@ export default function Dashboard() {
             <span>{formatDate()}</span>
           </div>
         </header>
+
+        {offline && (
+          <div className="dash-offline-notice">当前展示内置演示数据（在线静态版无后端），本地启动 mock-server 后展示真实数据。</div>
+        )}
 
         {/* Today stats — 2x2 grid */}
         <section className="dash-section">
@@ -432,6 +440,10 @@ export default function Dashboard() {
         }
         .dash-section {
           margin-top: 8px;
+        }
+        .dash-offline-notice {
+          margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; font-size: 12px;
+          background: var(--warning-soft); color: var(--warning); line-height: 1.6;
         }
         .dash-section-head {
           display: flex;

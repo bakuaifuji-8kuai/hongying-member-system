@@ -20,7 +20,7 @@ import Profile from './pages/Profile'
 import BoothRent from './pages/BoothRent'
 import MyBooth from './pages/MyBooth'
 import Complaints from './pages/Complaints'
-import { isLoggedIn } from './services/request'
+import { isLoggedIn, demoLogin } from './services/request'
 
 const TABS = [
   { path: '/dashboard', label: '工作台', icon: LayoutGrid },
@@ -60,6 +60,11 @@ function TabBar() {
 function ProtectedRoute({ children }: { children: ReactNode }) {
   const location = useLocation()
   if (!isLoggedIn()) {
+    // 未标记主动退出时，自动以演示身份登录，免登录直达（在线静态托管/本地演示）
+    if (!localStorage.getItem('bapp-demo-logout')) {
+      demoLogin()
+      return <>{children}</>
+    }
     return <Navigate to="/login" state={{ from: location }} replace />
   }
   return <>{children}</>

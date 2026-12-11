@@ -32,7 +32,7 @@ export default function Referral() {
 
   async function fetchData() {
     try {
-      const d = await request.get<unknown, ReferralData>('/capp/referral')
+      const d = await request.get<ReferralData>('/capp/referral')
       setData(d)
     } catch (e) {
       Toast.show({ content: (e as Error).message, icon: 'fail' })

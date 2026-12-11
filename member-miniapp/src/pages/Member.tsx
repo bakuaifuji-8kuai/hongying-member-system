@@ -9,8 +9,8 @@
  */
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Dialog, Toast } from 'antd-mobile'
-import request, { getUserInfo, logout } from '../services/request'
+import { Dialog } from 'antd-mobile'
+import { getUserInfo, logout } from '../services/request'
 import { getPublishedPage } from '../utils/decoration'
 import DecorationRenderer from '../components/DecorationRenderer'
 

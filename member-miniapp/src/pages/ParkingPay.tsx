@@ -32,7 +32,7 @@ export default function ParkingPay() {
 
   async function fetchData() {
     try {
-      const d = await request.get<unknown, ParkingData>('/capp/parking-pay')
+      const d = await request.get<ParkingData>('/capp/parking-pay')
       setData(d)
       if (d.paymentMethods?.length) setPaymentMethod(d.paymentMethods[0].id)
     } catch (e) {
@@ -48,7 +48,7 @@ export default function ParkingPay() {
     if (loading || paymentMethod == null) return
     setLoading(true)
     try {
-      const res = await request.post<unknown, { message: string }>('/capp/parking-pay', {
+      const res = await request.post<{ message: string }>('/capp/parking-pay', {
         usePoints,
         paymentMethod,
       })

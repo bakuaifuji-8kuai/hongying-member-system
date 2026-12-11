@@ -1,7 +1,7 @@
 import { HashRouter, Routes, Route, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { lazy, useState, useEffect } from 'react'
 import { Home as HomeIcon, Coins, Ticket, Crown, User, ChevronLeft, ShoppingBag } from 'lucide-react'
-import { getToken } from './services/request'
+import { getToken, demoLogin } from './services/request'
 import Login from './pages/Login'
 import Home from './pages/Home'
 import Points from './pages/Points'
@@ -197,6 +197,11 @@ function SubLayout() {
 function ProtectedRoute() {
   const token = getToken()
   if (!token) {
+    // 未标记主动退出时，自动以演示会员身份登录，免登录直达（在线静态托管/本地演示）
+    if (!localStorage.getItem('capp-demo-logout')) {
+      demoLogin()
+      return <Outlet />
+    }
     return <Navigate to="/login" replace />
   }
   return <Outlet />

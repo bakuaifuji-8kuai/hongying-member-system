@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { Ticket, ChevronRight, Clock, CheckCircle, XCircle, Gift, Users, Store, Calendar } from 'lucide-react'
+import { Ticket, ChevronRight, Clock, CheckCircle, XCircle, Gift, Store, Calendar } from 'lucide-react'
 import { Toast } from 'antd-mobile'
 
 interface VoucherTier {
@@ -121,7 +120,6 @@ const IMAGE_GRADIENTS: Record<string, string> = {
 }
 
 export default function GroupVoucher() {
-  const navigate = useNavigate()
   const [activeTab, setActiveTab] = useState('all')
   const [selectedVoucher, setSelectedVoucher] = useState<Voucher | null>(null)
 

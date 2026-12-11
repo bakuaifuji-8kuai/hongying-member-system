@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Dialog, PullToRefresh, Toast } from 'antd-mobile'
-import { CalendarDays, ChevronRight, Inbox, MapPin, Plus, Wallet } from 'lucide-react'
+import { CalendarDays, ChevronRight, Inbox, MapPin, Plus, Route, Wallet } from 'lucide-react'
 import {
   listMyOrders,
   payMyOrder,
@@ -15,6 +15,84 @@ function statusClass(status: BoothOrderStatus): string {
   if (['待审核', '待缴费', '退款中'].includes(status)) return 'badge-warning'
   if (['已驳回', '已退款'].includes(status)) return 'badge-danger'
   return 'badge-neutral'
+}
+
+interface TimelineStep {
+  label: string
+  time: string
+  state: 'done' | 'active' | 'error'
+  desc?: string
+}
+
+/** 按订单状态生成审核/缴费/成交进度时间线 */
+function buildTimeline(o: BoothOrder): TimelineStep[] {
+  const isBuy = (o.remark || '').includes('购买') || (o.auditOpinion || '').includes('直接购买')
+  const steps: TimelineStep[] = [
+    { label: isBuy ? '下单购买（模拟支付）' : '提交租用申请', time: o.createdAt, state: 'done' },
+  ]
+  if (o.status === '待审核') {
+    steps.push({ label: '运营审核', time: '', state: 'active', desc: '等待运营在后台审核中心处理' })
+    return steps
+  }
+  if (o.status === '已驳回') {
+    steps.push({ label: '审核未通过', time: o.auditTime || '', state: 'error', desc: o.auditOpinion || '驳回' })
+    return steps
+  }
+  if (o.status === '已取消') {
+    steps.push({ label: '订单取消', time: '', state: 'error', desc: o.remark || '' })
+    return steps
+  }
+  steps.push({ label: '审核通过', time: o.auditTime || '', state: 'done', desc: o.auditOpinion || '' })
+  if (o.status === '待缴费') {
+    steps.push({ label: '待缴费', time: '', state: 'active', desc: `应付 ￥${o.receivable}（含押金 ￥${o.depositAmount}）` })
+    return steps
+  }
+  steps.push({ label: '缴费成功', time: o.payTime, state: 'done', desc: o.payMethod ? `支付方式：${o.payMethod}` : '' })
+  if (o.status === '退款中') {
+    steps.push({ label: '退款处理中', time: '', state: 'active', desc: '运营核算违约金后退还押金' })
+    return steps
+  }
+  if (o.status === '已退款') {
+    steps.push({ label: '退租完成', time: '', state: 'done', desc: `已退 ￥${o.refundAmount}${o.remark ? `；${o.remark}` : ''}` })
+    return steps
+  }
+  if (o.status === '已完成') {
+    steps.push({ label: '订单完成', time: '', state: 'done' })
+    return steps
+  }
+  // 租用中 / 已到期
+  steps.push({
+    label: o.status === '租用中' ? '摊位租用中' : '档期结束（已到期）',
+    time: '',
+    state: 'done',
+    desc: `${o.startDate} 至 ${o.endDate}${o.status === '已到期' ? '，可续租新档期' : ''}`,
+  })
+  return steps
+}
+
+function showTimeline(o: BoothOrder) {
+  const steps = buildTimeline(o)
+  Dialog.alert({
+    title: `订单进度 · ${o.orderNo}`,
+    content: (
+      <div className="mb-timeline">
+        {steps.map((s, i) => (
+          <div key={i} className={`mb-step ${s.state}`}>
+            <div className="mb-step-dot" />
+            <div className="mb-step-body">
+              <div className="mb-step-head">
+                <span className="mb-step-label">{s.label}</span>
+                {s.time && <span className="mb-step-time">{s.time}</span>}
+              </div>
+              {s.desc && <div className="mb-step-desc">{s.desc}</div>}
+            </div>
+          </div>
+        ))}
+        <div className="mb-timeline-tip">审批操作由运营在管理后台完成，此处仅同步展示进度。</div>
+      </div>
+    ),
+    confirmText: '知道了',
+  })
 }
 
 export default function MyBooth() {
@@ -119,6 +197,9 @@ export default function MyBooth() {
               {o.auditOpinion && <div className="mb-opinion">审核意见：{o.auditOpinion}</div>}
               {o.remark && <div className="mb-opinion">备注：{o.remark}</div>}
               <div className="mb-actions">
+                <button type="button" className="btn btn-ghost mb-btn" onClick={() => showTimeline(o)}>
+                  <Route size={14} /> 查看进度
+                </button>
                 {o.status === '待缴费' && (
                   <button type="button" className="btn btn-primary mb-btn" onClick={() => handlePay(o)}>
                     <Wallet size={14} /> 立即缴费
@@ -167,6 +248,31 @@ export default function MyBooth() {
         .mb-actions { margin-top: 12px; display: flex; justify-content: flex-end; gap: 8px; }
         .mb-btn { display: flex; align-items: center; gap: 4px; padding: 8px 16px; font-size: 13px; width: auto; }
         .mb-hint { font-size: 12px; color: var(--text-muted); }
+        .mb-timeline { font-size: 13px; }
+        .mb-step { position: relative; display: flex; gap: 10px; padding: 0 0 18px 2px; }
+        .mb-step:last-of-type { padding-bottom: 6px; }
+        .mb-step::before {
+          content: ''; position: absolute; left: 7px; top: 16px; bottom: 2px; width: 2px;
+          background: var(--line-soft);
+        }
+        .mb-step:last-of-type::before { display: none; }
+        .mb-step-dot {
+          flex: none; width: 16px; height: 16px; border-radius: 50%; margin-top: 2px;
+          background: var(--line-soft); position: relative; z-index: 1;
+        }
+        .mb-step.done .mb-step-dot { background: var(--success); }
+        .mb-step.active .mb-step-dot { background: var(--primary); box-shadow: 0 0 0 4px var(--primary-soft); }
+        .mb-step.error .mb-step-dot { background: var(--danger); }
+        .mb-step-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+        .mb-step-label { font-weight: 700; color: var(--ink); }
+        .mb-step.active .mb-step-label { color: var(--primary); }
+        .mb-step.error .mb-step-label { color: var(--danger); }
+        .mb-step-time { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+        .mb-step-desc { font-size: 12px; color: var(--text-soft); margin-top: 3px; line-height: 1.5; }
+        .mb-timeline-tip {
+          margin-top: 4px; padding-top: 10px; border-top: 1px dashed var(--line-soft);
+          font-size: 11px; color: var(--text-muted); line-height: 1.6;
+        }
         .badge-danger { background: var(--danger-soft); color: var(--danger); }
         .mb-empty {
           margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 10px;

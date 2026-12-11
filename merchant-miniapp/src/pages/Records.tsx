@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { PullToRefresh, Toast } from 'antd-mobile'
+import { PullToRefresh } from 'antd-mobile'
 import { Receipt, CheckCircle, Clock, User, Ticket, Inbox } from 'lucide-react'
 import request from '../services/request'
+import { DEMO_RECORDS } from '../services/bappFallback'
 
 interface RecordItem {
   id?: string | number
@@ -40,15 +41,18 @@ function StatusBadge({ status }: { status?: string }) {
 export default function Records() {
   const [list, setList] = useState<RecordItem[]>([])
   const [loading, setLoading] = useState(true)
+  const [offline, setOffline] = useState(false)
 
   async function fetchData() {
     try {
       const res = await request.get<unknown, RecordsResp | RecordItem[]>('/bapp/records')
       const items = Array.isArray(res) ? res : res?.list || []
       setList(items)
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : '记录加载失败'
-      Toast.show({ content: msg, icon: 'fail' })
+      setOffline(false)
+    } catch {
+      // 在线静态托管无后端（或网络异常）→ 回退内置演示数据，保证页面可用
+      setList(DEMO_RECORDS)
+      setOffline(true)
     } finally {
       setLoading(false)
     }
@@ -66,6 +70,10 @@ export default function Records() {
           <h1 className="page-title">核销记录</h1>
           <p className="page-subtitle">查看最近的券核销与交易明细</p>
         </header>
+
+        {offline && (
+          <div className="rec-notice">当前展示内置演示数据（在线静态版无后端），本地启动 mock-server 后展示真实记录。</div>
+        )}
 
         {/* Summary strip */}
         <div className="rec-summary">
@@ -142,6 +150,10 @@ export default function Records() {
       <style>{`
         .rec-header {
           padding: 8px 4px 16px;
+        }
+        .rec-notice {
+          margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; font-size: 12px;
+          background: var(--warning-soft); color: var(--warning); line-height: 1.6;
         }
         .rec-summary {
           display: flex;

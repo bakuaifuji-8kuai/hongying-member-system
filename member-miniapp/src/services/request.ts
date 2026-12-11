@@ -81,6 +81,8 @@ interface Http {
 
 const http = instance as unknown as Http
 
+const DEMO_LOGOUT_KEY = 'capp-demo-logout'
+
 /**
  * 模拟登录（COS 静态托管，无真实后端）
  * 演示：验证码固定为 123456，任意手机号 + 123456 即可登录
@@ -109,6 +111,7 @@ export async function login(phone: string, code: string): Promise<LoginResult> {
 
   localStorage.setItem(TOKEN_KEY, token)
   localStorage.setItem(USER_KEY, JSON.stringify(userInfo))
+  localStorage.removeItem(DEMO_LOGOUT_KEY)
 
   return {
     token,
@@ -121,6 +124,7 @@ export async function login(phone: string, code: string): Promise<LoginResult> {
 export function saveAuth(token: string, userInfo: UserInfo) {
   localStorage.setItem(TOKEN_KEY, token)
   localStorage.setItem(USER_KEY, JSON.stringify(userInfo))
+  localStorage.removeItem(DEMO_LOGOUT_KEY)
 }
 
 export function getToken(): string | null {
@@ -140,6 +144,30 @@ export function getUserInfo(): UserInfo | null {
 export function logout() {
   localStorage.removeItem(TOKEN_KEY)
   localStorage.removeItem(USER_KEY)
+  // 标记主动退出：本次浏览器会话内不再自动演示登录（重新手动登录后解除）
+  localStorage.setItem(DEMO_LOGOUT_KEY, '1')
+}
+
+/**
+ * 演示模式自动登录：本地直接写入演示会员身份（尊贵会员），不发起网络请求。
+ * 用于在线静态托管（GitHub Pages/COS）与本地演示免登录直达首页。
+ */
+export function demoLogin(): void {
+  const userInfo: UserInfo = {
+    id: 888,
+    phone: '18888888887',
+    name: '尊贵会员',
+    avatar: '',
+    level: 'D',
+    levelName: '钻石会员',
+    points: 45892,
+    balance: 1280.5,
+    growthValue: 8860,
+    cardNo: 'VIP202488887',
+  }
+  localStorage.setItem(TOKEN_KEY, 'mock-token-' + Date.now())
+  localStorage.setItem(USER_KEY, JSON.stringify(userInfo))
+  localStorage.removeItem(DEMO_LOGOUT_KEY)
 }
 
 export default http

@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
-import { ArrowLeft, Package, Coins, CreditCard, MapPin, Phone, User, Clock, CheckCircle, Truck, Gift, QrCode, Copy, ChevronRight } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { ArrowLeft, Package, Coins, CreditCard, MapPin, User, Clock, CheckCircle, Truck, Gift, QrCode, Copy } from 'lucide-react'
 import { Toast } from 'antd-mobile'
 
 interface OrderDetail {
@@ -72,7 +72,6 @@ const GIFT_TYPE_CONFIG = {
 }
 
 export default function MallOrderDetail() {
-  const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const [order] = useState<OrderDetail>(MOCK_ORDER)
   const statusConfig = STATUS_CONFIG[order.status]

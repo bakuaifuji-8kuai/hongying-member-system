@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Ticket, ChevronLeft, Clock, CheckCircle2 } from 'lucide-react'
 import { Toast } from 'antd-mobile'
 import request from '../services/request'
+import { MID_AUTUMN_COUPONS } from '../utils/midAutumnSeed'
 
 interface CouponItem {
   id: number
@@ -30,7 +31,7 @@ export default function CouponCenter() {
 
   async function fetchData() {
     try {
-      const d = await request.get<unknown, CouponItem[]>('/capp/coupon-center')
+      const d = await request.get<CouponItem[]>('/capp/coupon-center')
       const arr = d || []
       if (arr.length === 0) {
         // API 空 → 中秋种子券兜底

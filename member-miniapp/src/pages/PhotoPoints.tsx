@@ -26,7 +26,7 @@ export default function PhotoPoints() {
 
   async function fetchData() {
     try {
-      const d = await request.get<unknown, PhotoData>('/capp/photo-points')
+      const d = await request.get<PhotoData>('/capp/photo-points')
       setData(d)
     } catch (e) {
       Toast.show({ content: (e as Error).message, icon: 'fail' })
@@ -41,7 +41,7 @@ export default function PhotoPoints() {
     if (item.uploaded || loadingId != null) return
     setLoadingId(item.id)
     try {
-      const res = await request.post<unknown, { points: number; message: string }>('/capp/photo-points', {
+      const res = await request.post<{ points: number; message: string }>('/capp/photo-points', {
         activityId: item.id,
       })
       Toast.show({ content: res.message || `获得${res.points}金币`, icon: 'success' })

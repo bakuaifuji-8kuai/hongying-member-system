@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { PullToRefresh, Toast } from 'antd-mobile'
+import { PullToRefresh } from 'antd-mobile'
 import {
   TrendingUp,
   ShoppingBag,
@@ -8,6 +8,7 @@ import {
   CalendarDays,
 } from 'lucide-react'
 import request from '../services/request'
+import { DEMO_SALES } from '../services/bappFallback'
 
 interface SalesItem {
   id?: string | number
@@ -70,9 +71,12 @@ export default function SalesStats() {
           avgTicket: Number(res?.avgTicket ?? 0),
         })
       }
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : '销售统计加载失败'
-      Toast.show({ content: msg, icon: 'fail' })
+    } catch {
+      // 在线静态托管无后端（或网络异常）→ 回退内置演示数据
+      setItems(DEMO_SALES)
+      const totalRevenue = DEMO_SALES.reduce((s, x) => s + Number(x.revenue ?? 0), 0)
+      const totalOrders = DEMO_SALES.reduce((s, x) => s + Number(x.orders ?? 0), 0)
+      setSummary({ totalRevenue, totalOrders, avgTicket: totalOrders > 0 ? totalRevenue / totalOrders : 0 })
     } finally {
       setLoading(false)
     }

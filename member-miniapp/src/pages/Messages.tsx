@@ -44,7 +44,7 @@ export default function Messages() {
 
   async function fetchData() {
     try {
-      const d = await request.get<unknown, MessageData>('/capp/messages')
+      const d = await request.get<MessageData>('/capp/messages')
       setData(d)
     } catch (e) {
       Toast.show({ content: (e as Error).message, icon: 'fail' })

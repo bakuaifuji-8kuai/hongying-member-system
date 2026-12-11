@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { Gift, Coins, ChevronLeft, Package, CheckCircle2, CreditCard, Clock, MapPin, Copy, QrCode, AlertCircle } from 'lucide-react'
+import { Gift, Coins, ChevronLeft, Package, CheckCircle2, CreditCard, Clock, MapPin, AlertCircle } from 'lucide-react'
 import { Toast } from 'antd-mobile'
 import request, { getUserInfo } from '../services/request'
 
@@ -78,7 +78,7 @@ export default function GoodsDetail() {
     setData(MOCK_GOODS)
     if (id) {
       request
-        .get<unknown, GoodsData>(`/capp/goods-detail/${id}`)
+        .get<GoodsData>(`/capp/goods-detail/${id}`)
         .then((d) => setData(d))
         .catch((e) => console.error(e))
     }
@@ -126,7 +126,7 @@ export default function GoodsDetail() {
     if (loading || !data) return
     setLoading(true)
     try {
-      const res = await request.post<unknown, { message: string; orderNo: string }>(`/capp/goods-exchange/${id}`)
+      const res = await request.post<{ message: string; orderNo: string }>(`/capp/goods-exchange/${id}`)
       Toast.show({ content: res.message || '兑换成功', icon: 'success' })
       setShowExchangeModal(false)
       // 跳转到订单详情页

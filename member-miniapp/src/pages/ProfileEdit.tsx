@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { User, Phone, Crown, ChevronLeft, Camera, MapPin, UserCheck, Home, Building2 } from 'lucide-react'
+import { User, Phone, Crown, ChevronLeft, Camera, MapPin, UserCheck, Building2 } from 'lucide-react'
 import { Toast } from 'antd-mobile'
 import request, { getUserInfo, saveAuth, getToken } from '../services/request'
 
@@ -51,12 +51,11 @@ export default function ProfileEdit() {
   const [mailDistrict, setMailDistrict] = useState('')
   const [mailDetail, setMailDetail] = useState('')
   const [levelName, setLevelName] = useState('')
-  const [cardNo, setCardNo] = useState('')
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
     request
-      .get<unknown, MemberData>('/capp/member')
+      .get<MemberData>('/capp/member')
       .then((d) => {
         setNickname(d.wechatName || d.name || '')
         setPhone(d.phone || '')
@@ -71,7 +70,6 @@ export default function ProfileEdit() {
         setMailDistrict(d.mailDistrict || '')
         setMailDetail(d.mailDetail || '')
         setLevelName(d.levelName || '')
-        setCardNo(d.cardNo || '')
       })
       .catch(() => {
         const local = getUserInfo()

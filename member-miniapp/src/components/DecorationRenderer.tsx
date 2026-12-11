@@ -95,7 +95,7 @@ function handleLink(linkType?: string, linkValue?: string, name?: string) {
 
 interface Props {
   components: DecorationComponent[]
-  pageType?: 'mall' | 'pointMall' | 'store'
+  pageType?: 'mall' | 'pointMall' | 'store' | 'member'
   pageData?: any  // 页面动态数据（会员信息/订单统计等，由父页面 request 拿到后传入）
 }
 
@@ -1080,7 +1080,7 @@ function CompMemberCard({ p, data }: { p: any; data?: any }) {
 }
 
 /* ---------- memberStats：统计数据（pageData 驱动） ---------- */
-function CompMemberStats({ p, data }: { p: any; data?: any }) {
+function CompMemberStats({ data }: { p?: any; data?: any }) {
   if (!data) return null
   const items = [
     { label: '积分', value: data.points ?? 0, icon: 'coins', route: '/points' },
@@ -1114,7 +1114,7 @@ function CompMemberStats({ p, data }: { p: any; data?: any }) {
 }
 
 /* ---------- memberBenefits：会员权益（pageData 驱动） ---------- */
-function CompMemberBenefits({ p, data }: { p: any; data?: any }) {
+function CompMemberBenefits({ data }: { p?: any; data?: any }) {
   if (!data?.benefits?.length) return null
   const levelColor = data.levelThemeColor || '#1e3a8a'
 
@@ -1217,7 +1217,7 @@ function CompMemberMenu({ p, data }: { p: any; data?: any }) {
 }
 
 /* ---------- memberProfile：我的资料（pageData 驱动） ---------- */
-function CompMemberProfile({ p, data }: { p: any; data?: any }) {
+function CompMemberProfile({ data }: { p?: any; data?: any }) {
   if (!data) return null
   const hasAny = data.registerSource || data.guide || data.gender || data.age > 0 || data.birthday ||
     data.mailProvince || data.mailCity || data.mailDistrict || data.mailDetail
@@ -1271,9 +1271,9 @@ function CompQuickActions({ p }: { p: any }) {
     Car, Building2, Ticket, ShieldCheck, Sparkles, Calendar, Gift,
     Coins, Crown, Star, Package, Wallet,
     // decorSeed / nav 组件用的 lucide-react 图标
-    ParkingCircle: Car, CalendarCheck: Calendar, ShieldCheck, Gift,
-    Store: Building2, Ticket, Bell: Star, UserPlus, Megaphone,
-    Wrench: Package, Wallet, ClipboardList, Headphones, Settings, LogOut,
+    ParkingCircle: Car, CalendarCheck: Calendar,
+    Store: Building2, Bell: Star, UserPlus, Megaphone,
+    Wrench: Package, ClipboardList, Headphones, Settings, LogOut,
     CheckCircle, Award, BarChart3, FileText, Filter, CheckSquare,
   }
 
@@ -2287,7 +2287,7 @@ function CompStoreGuide({ p }: { p: any }) {
             background: '#fff', borderRadius: '10px', boxShadow: '0 1px 3px rgba(0,0,0,0.06)',
             cursor: 'pointer',
           }}>
-            <IconComp size={22} color="#6366f1" />
+            <span style={{ color: '#6366f1' }}><IconComp size={22} /></span>
             <span style={{ fontSize: '12px', color: '#334155', marginTop: '6px' }}>{it.name}</span>
           </div>
         )
@@ -2382,7 +2382,7 @@ function CompBrandDirectory({ p }: { p: any }) {
     <div className="dr-brand-dir" style={{ marginTop: p?.marginTop ?? 8, marginBottom: p?.marginBottom ?? 8 }}>
       {/* 分类 tab：天街风选中黑粗体 */}
       <div className="dr-bd-tabs2">
-        {bizList.map(b => (
+        {bizList.map((b: { name: string; label: string }) => (
           <span key={b.name} className={`dr-bd-tab2 ${activeBiz === b.name ? 'on' : ''}`}
             onClick={() => setActiveBiz(b.name)}>{b.label}</span>
         ))}

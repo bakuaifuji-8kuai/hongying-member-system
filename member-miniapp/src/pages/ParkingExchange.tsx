@@ -28,7 +28,7 @@ export default function ParkingExchange() {
 
   async function fetchData() {
     try {
-      const d = await request.get<unknown, ExchangeData>('/capp/parking-exchange')
+      const d = await request.get<ExchangeData>('/capp/parking-exchange')
       setData(d)
     } catch (e) {
       Toast.show({ content: (e as Error).message, icon: 'fail' })
@@ -43,7 +43,7 @@ export default function ParkingExchange() {
     if (loading || hours <= 0) return
     setLoading(true)
     try {
-      const res = await request.post<unknown, { message: string }>('/capp/parking-exchange', { hours })
+      const res = await request.post<{ message: string }>('/capp/parking-exchange', { hours })
       Toast.show({ content: res.message || '兑换成功', icon: 'success' })
       setHours(1)
       fetchData()

@@ -470,3 +470,56 @@
 自检结果：
 - 已完成：需求拆解 1-5 全部落地；链路实测：购买UA03成交(BT20261210001, 租金SK20261210001+押金SK20261210002) → rented=true锁定 → 重复购买拦截"已被租用" → 批量解锁 → 同档期再买拦截"已被占用" → 批量标租3个 → 全量rented计数正确；mock-server node --check 通过；admin build 通过；merchant build 通过（含遗留错误修复）
 - 有遗漏：无（member-miniapp 本轮无改动，未重新构建）
+
+---
+
+需求 #8：商户助手在线版修复 + 摊位审核进度 + 两端免登录
+提出日期：2026-12-11
+状态：已完成
+
+需求原文：
+> 1、商户助手报错。（附核销记录页 404 截图）
+> 2、商户助手端怎么没有审批摊位相关的功能？理解需求，给我方案？
+> 3、会员中心与商户助手 默认为已登录。不用再登录了。
+
+规范化描述：
+- 功能背景：GitHub Pages 在线版为纯静态托管、无 Node 后端，商户助手查询页直接调 /v1/bapp/* 无兜底导致 404 报错；摊位审批动作在管理后台，商户端看不到自己订单的审核进度；两端每次打开需手动登录，演示不便。
+- 核心诉求：① 在线版商户助手页面不报错、有数据可看；② 商户端可见每单审核状态/驳回原因/进度时间线（审批动作仍在后台）；③ 打开两端免登录直达首页。
+- 约束条件：Pages 无法部署 mock-server，走内置演示数据兜底；不改变后台审批闭环；退出登录功能保留。
+
+需求拆解：
+1. [商户助手在线版404兜底] — Bug修复 — P0 — 验收标准：工作台/核销记录/我的/销售统计 在线版显示内置演示数据+提示，本地有 mock-server 时优先真实接口
+2. [商户端审核进度可视化] — 功能新增 — P0 — 验收标准：「我的摊位」每单可查看进度时间线（提交→审核通过/驳回+原因→缴费→成交），审批动作仍在后台
+3. [两端自动演示登录] — 优化 — P0 — 验收标准：无 token 自动以演示身份进入；退出后不再自动登录，可到登录页手动登录
+4. [Pages 同步] — 部署 — P0 — 验收标准：三端重建推送 gh-pages，在线版生效
+
+方案对比与选型
+
+现状快照：已有 mock-server /v1/bapp/* 完整接口、后台审核流转（审核中心+摊租用订单页）、两端登录守卫与本地模拟登录；不具备 接口不可达时的页面级兜底、商户端进度可视化、自动演示登录。
+
+方案对比：
+- 方案 A：查询页逐个加内置种子兜底 + 商户端纯前端时间线 + ProtectedRoute 自动写演示身份（退出用 demo-logout 标记防顶掉）。优点：精准可控、不动后端、业务闭环不变。缺点：种子需随业务演进维护。
+- 方案 B：request 拦截器全局 404/网络错误时返回假数据。优点：一次接入。缺点：拦截器无法感知各接口数据结构，伪造响应易穿帮，提交类接口也会被伪造。
+- 方案 C：商户端提供审批动作。优点：商户自主。缺点：审批权属运营，破坏审批闭环，否决。
+推荐方案：方案 A，理由：精准、演示数据可辨识、不破坏业务权限边界。
+最终选定：方案 A（用户 2026-12-11 确认，三项拍板：进度可视化=A / 自动演示登录=A / 页面级兜底=A）
+
+改动范围：merchant-miniapp（bappFallback 新增、Dashboard/Records/Profile/SalesStats 兜底、MyBooth 时间线、App+request 免登录）、member-miniapp（App+request 免登录）；附带清理 member 全部历史 TS 遗留错误（14 处双泛型 + unused + DecorationRenderer 局部）
+不做什么：不改后台审批逻辑、不改 mock-server 接口、商户端不提供审批动作、DecorationRenderer 剩余历史类型错误不在本轮处理（esbuild 构建不受影响）
+
+执行记录：
+- 2026-12-11：方案确认，用户三项拍板，进入编码
+- 2026-12-11：编码完成；merchant tsc 全绿；member 本轮文件全绿（DecorationRenderer 历史遗留保留）；gh-pages 推送生效
+
+改动清单：
+- merchant-miniapp/src/services/bappFallback.ts — 新增 — 工作台/核销记录/我的/销售统计演示种子
+- merchant-miniapp/src/pages/{Dashboard,Records,Profile,SalesStats}.tsx — 修改 — 接口失败回退种子+离线提示
+- merchant-miniapp/src/pages/MyBooth.tsx — 修改 — 审核进度时间线弹窗（驳回原因/缴费/成交全流程）
+- merchant-miniapp/src/services/{request,booth}.tsx — 修改 — demoLogin/markDemoLogout、BoothOrder 补 auditTime
+- merchant-miniapp/src/App.tsx — 修改 — ProtectedRoute 自动演示登录
+- member-miniapp/src/{App.tsx,services/request.ts} — 修改 — 同套免登录机制（capp-demo-logout）
+- member-miniapp/src/pages/*（14 文件）+ components/DecorationRenderer.tsx — 修改 — 历史遗留 TS 错误清理（双泛型/unused/缺 upload 等）
+
+自检结果：
+- 已完成：拆解 1-4 全部落地；merchant npx tsc -b 通过（0 错误）；member 本轮触碰文件类型正确（遗留错误仅剩 DecorationRenderer 历史类型问题，不影响 vite 构建）；gh-pages 推送 20a9b9e 后三端 js 资源 200；本地 mock-server 运行时页面仍优先真实接口
+- 有遗漏：无

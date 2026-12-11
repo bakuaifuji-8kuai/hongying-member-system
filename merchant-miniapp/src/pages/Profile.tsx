@@ -27,6 +27,7 @@ import {
   MessageSquareWarning,
 } from 'lucide-react'
 import request, { logout, getUserInfo } from '../services/request'
+import { DEMO_PROFILE } from '../services/bappFallback'
 
 interface ProfileData {
   shopName?: string
@@ -55,14 +56,17 @@ export default function Profile() {
   const userInfo = getUserInfo()
   const [data, setData] = useState<ProfileData | null>(null)
   const [loading, setLoading] = useState(true)
+  const [offline, setOffline] = useState(false)
 
   async function fetchData() {
     try {
       const res = await request.get<unknown, ProfileData>('/bapp/profile')
       setData(res)
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : '资料加载失败'
-      Toast.show({ content: msg, icon: 'fail' })
+      setOffline(false)
+    } catch {
+      // 在线静态托管无后端（或网络异常）→ 回退内置演示数据
+      setData(DEMO_PROFILE)
+      setOffline(true)
     } finally {
       setLoading(false)
     }
@@ -127,6 +131,10 @@ export default function Profile() {
           </div>
         </div>
       </header>
+
+      {offline && (
+        <div className="pf-offline-notice">当前展示内置演示数据（在线静态版无后端），本地启动 mock-server 后展示真实数据。</div>
+      )}
 
       {/* Shop info card */}
       <section className="card pf-shop-card">
@@ -341,6 +349,10 @@ export default function Profile() {
           margin-top: 4px;
           color: rgba(255, 255, 255, 0.86);
           font-size: 13px;
+        }
+        .pf-offline-notice {
+          margin: 12px 0; padding: 10px 12px; border-radius: 10px; font-size: 12px;
+          background: var(--warning-soft); color: var(--warning); line-height: 1.6;
         }
         .pf-shop-card {
           margin-top: -16px;

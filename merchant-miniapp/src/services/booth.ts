@@ -60,6 +60,7 @@ export interface BoothOrder {
   payMethod: string
   status: BoothOrderStatus
   auditOpinion: string
+  auditTime?: string
   payTime: string
   refundAmount: number
   createdAt: string

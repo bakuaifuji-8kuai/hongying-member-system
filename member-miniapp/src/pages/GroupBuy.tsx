@@ -23,7 +23,7 @@ export default function GroupBuy() {
 
   async function fetchData() {
     try {
-      const d = await request.get<unknown, GroupBuyItem[]>('/capp/group-buy')
+      const d = await request.get<GroupBuyItem[]>('/capp/group-buy')
       setList(d || [])
     } catch (e) {
       Toast.show({ content: (e as Error).message, icon: 'fail' })

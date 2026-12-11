@@ -33,7 +33,7 @@ export default function OnlineService() {
 
   async function fetchData() {
     try {
-      const d = await request.get<unknown, ServiceData>('/capp/online-service')
+      const d = await request.get<ServiceData>('/capp/online-service')
       setData(d)
     } catch (e) {
       Toast.show({ content: (e as Error).message, icon: 'fail' })
@@ -58,7 +58,7 @@ export default function OnlineService() {
     setMessages((prev) => [...prev, userMsg])
     setInput('')
     try {
-      const res = await request.post<unknown, { reply: string; time: string }>(
+      const res = await request.post<{ reply: string; time: string }>(
         '/capp/online-service/message',
         { message: text }
       )

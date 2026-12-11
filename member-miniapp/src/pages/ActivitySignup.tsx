@@ -1,6 +1,6 @@
 ﻿import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Calendar, MapPin, Clock, ChevronLeft, CheckCircle2, Users } from 'lucide-react'
+import { Calendar, MapPin, ChevronLeft, CheckCircle2, Users } from 'lucide-react'
 import { Toast } from 'antd-mobile'
 import request from '../services/request'
 import { MID_AUTUMN_ACTIVITIES } from '../utils/midAutumnSeed'
@@ -25,7 +25,7 @@ export default function ActivitySignup() {
   async function fetchData() {
     // 纯静态 COS 托管，无真实后端接口，直接使用 mock 种子数据
     try {
-      const d = await request.get<unknown, ActivityItem[]>('/capp/activity-signup')
+      const d = await request.get<ActivityItem[]>('/capp/activity-signup')
       if (d && d.length > 0) { setList(d); return }
     } catch {}
     setList(MID_AUTUMN_ACTIVITIES as unknown as ActivityItem[])

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Coins, TrendingUp, TrendingDown, Gift, CheckCircle, ShoppingCart, Calendar, Search } from 'lucide-react'
+import { Coins, TrendingUp, TrendingDown, Gift, CheckCircle, Calendar, Search } from 'lucide-react'
 
 interface PointsLog {
   id: number
