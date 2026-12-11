@@ -65,3 +65,6 @@ mock-server/mock-data.json
 # COS deployment credentials
 .env.cos
 .env.cos.*
+
+# Office 锁文件
+~$*

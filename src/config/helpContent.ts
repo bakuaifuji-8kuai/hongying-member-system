@@ -2139,13 +2139,6 @@ const helpConfig: Record<string, HelpContent> = {
     dataFlow: [{"from":"Pinia Store（mockServer / 业务 store）","to":"页面列表 computed","note":"从 localStorage 读取初始化"},{"from":"用户表单提交","to":"store action → localStorage","note":"watch 自动持久化"},{"from":"首页 Dashboard / 其他页面跳转","to":"route.query 或 queryFilter store","note":"携带筛选参数自动填入"}],
     dataSource: [{"field":"列表数据","source":"【结算】业务 Pinia store → localStorage"},{"field":"表单枚举选项","source":"前端常量字典 / 组织架构 store / mockServer 关联数据"},{"field":"筛选条件","source":"route.query（跨页面跳转带入）+ Pinia store"}],
   },
-  '/settlement/stored-value': {
-    title: "stored-value",
-    overview: "「stored-value」页面，属于【商户管理】模块。提供 stored-value 相关业务的查询、新建、编辑、删除等管理功能。数据存储在浏览器 localStorage，可跨页面共享。",
-    operations: [{"step":"查询数据","detail":"页面顶部搜索/筛选表单，填写条件后点\"查询\"按钮刷新列表"},{"step":"新建记录","detail":"列表上方点\"新增\"按钮，弹窗填写表单后保存"},{"step":"编辑记录","detail":"列表行\"操作\"列点\"编辑\"，弹窗回填当前数据，修改后保存"},{"step":"删除记录","detail":"列表行\"操作\"列点\"删除\"，二次确认后删除（部分关键数据不允许删除）"},{"step":"导出数据","detail":"列表上方点\"导出\"按钮，按当前筛选条件导出 Excel（演示版为 CSV 格式）"}],
-    dataFlow: [{"from":"Pinia Store（mockServer / 业务 store）","to":"页面列表 computed","note":"从 localStorage 读取初始化"},{"from":"用户表单提交","to":"store action → localStorage","note":"watch 自动持久化"},{"from":"首页 Dashboard / 其他页面跳转","to":"route.query 或 queryFilter store","note":"携带筛选参数自动填入"}],
-    dataSource: [{"field":"列表数据","source":"【商户管理】业务 Pinia store → localStorage"},{"field":"表单枚举选项","source":"前端常量字典 / 组织架构 store / mockServer 关联数据"},{"field":"筛选条件","source":"route.query（跨页面跳转带入）+ Pinia store"}],
-  },
   '/settlement/online-settle': {
     title: "online-settle",
     overview: "「online-settle」页面，属于【结算】模块。提供 online-settle 相关业务的查询、新建、编辑、删除等管理功能。数据存储在浏览器 localStorage，可跨页面共享。",
@@ -2159,27 +2152,6 @@ const helpConfig: Record<string, HelpContent> = {
     operations: [{"step":"查询数据","detail":"页面顶部搜索/筛选表单，填写条件后点\"查询\"按钮刷新列表"},{"step":"新建记录","detail":"列表上方点\"新增\"按钮，弹窗填写表单后保存"},{"step":"编辑记录","detail":"列表行\"操作\"列点\"编辑\"，弹窗回填当前数据，修改后保存"},{"step":"删除记录","detail":"列表行\"操作\"列点\"删除\"，二次确认后删除（部分关键数据不允许删除）"},{"step":"导出数据","detail":"列表上方点\"导出\"按钮，按当前筛选条件导出 Excel（演示版为 CSV 格式）"}],
     dataFlow: [{"from":"Pinia Store（mockServer / 业务 store）","to":"页面列表 computed","note":"从 localStorage 读取初始化"},{"from":"用户表单提交","to":"store action → localStorage","note":"watch 自动持久化"},{"from":"首页 Dashboard / 其他页面跳转","to":"route.query 或 queryFilter store","note":"携带筛选参数自动填入"}],
     dataSource: [{"field":"列表数据","source":"【结算】业务 Pinia store → localStorage"},{"field":"表单枚举选项","source":"前端常量字典 / 组织架构 store / mockServer 关联数据"},{"field":"筛选条件","source":"route.query（跨页面跳转带入）+ Pinia store"}],
-  },
-  '/settlement/vouchers': {
-    title: "vouchers",
-    overview: "「vouchers」页面，属于【结算】模块。提供 vouchers 相关业务的查询、新建、编辑、删除等管理功能。数据存储在浏览器 localStorage，可跨页面共享。",
-    operations: [{"step":"查询数据","detail":"页面顶部搜索/筛选表单，填写条件后点\"查询\"按钮刷新列表"},{"step":"新建记录","detail":"列表上方点\"新增\"按钮，弹窗填写表单后保存"},{"step":"编辑记录","detail":"列表行\"操作\"列点\"编辑\"，弹窗回填当前数据，修改后保存"},{"step":"删除记录","detail":"列表行\"操作\"列点\"删除\"，二次确认后删除（部分关键数据不允许删除）"},{"step":"导出数据","detail":"列表上方点\"导出\"按钮，按当前筛选条件导出 Excel（演示版为 CSV 格式）"}],
-    dataFlow: [{"from":"Pinia Store（mockServer / 业务 store）","to":"页面列表 computed","note":"从 localStorage 读取初始化"},{"from":"用户表单提交","to":"store action → localStorage","note":"watch 自动持久化"},{"from":"首页 Dashboard / 其他页面跳转","to":"route.query 或 queryFilter store","note":"携带筛选参数自动填入"}],
-    dataSource: [{"field":"列表数据","source":"【结算】业务 Pinia store → localStorage"},{"field":"表单枚举选项","source":"前端常量字典 / 组织架构 store / mockServer 关联数据"},{"field":"筛选条件","source":"route.query（跨页面跳转带入）+ Pinia store"}],
-  },
-  '/settlement/invoices': {
-    title: "invoices",
-    overview: "「invoices」页面，属于【结算】模块。提供 invoices 相关业务的查询、新建、编辑、删除等管理功能。数据存储在浏览器 localStorage，可跨页面共享。",
-    operations: [{"step":"查询数据","detail":"页面顶部搜索/筛选表单，填写条件后点\"查询\"按钮刷新列表"},{"step":"新建记录","detail":"列表上方点\"新增\"按钮，弹窗填写表单后保存"},{"step":"编辑记录","detail":"列表行\"操作\"列点\"编辑\"，弹窗回填当前数据，修改后保存"},{"step":"删除记录","detail":"列表行\"操作\"列点\"删除\"，二次确认后删除（部分关键数据不允许删除）"},{"step":"导出数据","detail":"列表上方点\"导出\"按钮，按当前筛选条件导出 Excel（演示版为 CSV 格式）"}],
-    dataFlow: [{"from":"Pinia Store（mockServer / 业务 store）","to":"页面列表 computed","note":"从 localStorage 读取初始化"},{"from":"用户表单提交","to":"store action → localStorage","note":"watch 自动持久化"},{"from":"首页 Dashboard / 其他页面跳转","to":"route.query 或 queryFilter store","note":"携带筛选参数自动填入"}],
-    dataSource: [{"field":"列表数据","source":"【结算】业务 Pinia store → localStorage"},{"field":"表单枚举选项","source":"前端常量字典 / 组织架构 store / mockServer 关联数据"},{"field":"筛选条件","source":"route.query（跨页面跳转带入）+ Pinia store"}],
-  },
-  '/settlement/cash-report': {
-    title: "cash-report",
-    overview: "「cash-report」页面，属于【数据报表】模块。提供 cash-report 相关业务的查询、新建、编辑、删除等管理功能。数据存储在浏览器 localStorage，可跨页面共享。",
-    operations: [{"step":"查询数据","detail":"页面顶部搜索/筛选表单，填写条件后点\"查询\"按钮刷新列表"},{"step":"新建记录","detail":"列表上方点\"新增\"按钮，弹窗填写表单后保存"},{"step":"编辑记录","detail":"列表行\"操作\"列点\"编辑\"，弹窗回填当前数据，修改后保存"},{"step":"删除记录","detail":"列表行\"操作\"列点\"删除\"，二次确认后删除（部分关键数据不允许删除）"},{"step":"导出数据","detail":"列表上方点\"导出\"按钮，按当前筛选条件导出 Excel（演示版为 CSV 格式）"}],
-    dataFlow: [{"from":"Pinia Store（mockServer / 业务 store）","to":"页面列表 computed","note":"从 localStorage 读取初始化"},{"from":"用户表单提交","to":"store action → localStorage","note":"watch 自动持久化"},{"from":"首页 Dashboard / 其他页面跳转","to":"route.query 或 queryFilter store","note":"携带筛选参数自动填入"}],
-    dataSource: [{"field":"列表数据","source":"【数据报表】业务 Pinia store → localStorage"},{"field":"表单枚举选项","source":"前端常量字典 / 组织架构 store / mockServer 关联数据"},{"field":"筛选条件","source":"route.query（跨页面跳转带入）+ Pinia store"}],
   },
   '/settlement/refund-reverse': {
     title: "refund-reverse",

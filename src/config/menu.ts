@@ -751,34 +751,6 @@ export const menuConfig: MenuItem[] = [
         icon: "RefreshRight",
       }
     ],
-    },
-    {
-      title: "储值与发票",
-      path: "group-stored-value",
-      icon: "CreditCard",
-      groupKey: "group-储值与发票",
-      children: [
-      {
-        title: "储值管理",
-        path: "/settlement/stored-value",
-        icon: "CreditCard",
-      },
-      {
-        title: "储值卡",
-        path: "/settlement/vouchers",
-        icon: "Ticket",
-      },
-      {
-        title: "发票管理",
-        path: "/settlement/invoices",
-        icon: "Document",
-      },
-      {
-        title: "现金报表",
-        path: "/settlement/cash-report",
-        icon: "DataAnalysis",
-      }
-    ],
     }
   ],
   },
