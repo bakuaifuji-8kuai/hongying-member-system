@@ -1,13 +1,105 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>泓盈会员管理系统</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>泓盈商管会员系统 · 在线演示</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 40px 20px; color: #1E293B;
+    }
+    .deco {
+      position: fixed; border-radius: 50%; filter: blur(60px); pointer-events: none;
+      background: rgba(139, 92, 246, .10);
+    }
+    .deco.d1 { width: 420px; height: 420px; top: -120px; right: -80px; }
+    .deco.d2 { width: 360px; height: 360px; bottom: -100px; left: -80px; background: rgba(99, 102, 241, .10); }
+    .logo {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+      font-size: 14px; color: #64748B; font-weight: 600; letter-spacing: 2px;
+    }
+    .logo .mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #6366F1, #8B5CF6);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800;
+    }
+    h1 {
+      font-size: 38px; font-weight: 800; margin-bottom: 10px;
+      background: linear-gradient(135deg, #6366F1, #8B5CF6);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .sub { font-size: 16px; color: #475569; margin-bottom: 44px; }
+    .cards { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; max-width: 1040px; }
+    a.card {
+      display: block; width: 300px; padding: 30px 28px; text-decoration: none; color: inherit;
+      background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
+      transition: all .3s ease;
+    }
+    a.card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(99, 102, 241, .18); border-color: #C7D2FE; }
+    .card .icon {
+      width: 52px; height: 52px; border-radius: 14px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff;
+    }
+    .icon.i-admin { background: linear-gradient(135deg, #6366F1, #8B5CF6); }
+    .icon.i-member { background: linear-gradient(135deg, #3B82F6, #6366F1); }
+    .icon.i-merchant { background: linear-gradient(135deg, #D97706, #EA580C); }
+    .card h2 { font-size: 20px; font-weight: 700; color: #1E293B; margin-bottom: 8px; }
+    .card p { font-size: 13px; color: #64748B; line-height: 1.7; }
+    .card .go {
+      margin-top: 16px; font-size: 13px; font-weight: 600;
+      background: linear-gradient(135deg, #6366F1, #8B5CF6);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hint {
+      margin-top: 40px; padding: 14px 22px; border-radius: 12px; font-size: 13px;
+      color: #64748B; background: rgba(255,255,255,.75); border: 1px solid #E2E8F0; line-height: 1.8;
+      max-width: 720px; text-align: center;
+    }
+    .hint b { color: #4F46E5; }
+    footer { margin-top: 30px; font-size: 12px; color: #94A3B8; }
+  </style>
+</head>
+<body>
+  <div class="deco d1"></div>
+  <div class="deco d2"></div>
+
+  <div class="logo"><span class="mark">泓</span>泓盈商管 · 洋湖水街</div>
+  <h1>泓盈商管会员系统</h1>
+  <p class="sub">在线演示 · 一站三端</p>
+
+  <div class="cards">
+    <a class="card" href="./admin/">
+      <div class="icon i-admin">🖥️</div>
+      <h2>管理后台</h2>
+      <p>会员 / 积分 / 商城 / 装修 / 摊位 / 投诉 / 数据分析等管理模块<br />演示账号：admin / admin</p>
+      <div class="go">进入后台 →</div>
+    </a>
+    <a class="card" href="./member/">
+      <div class="icon i-member">📱</div>
+      <h2>会员小程序</h2>
+      <p>会员首页装修 / 金币积分 / 卡券商城 / 活动报名 / 投诉反馈</p>
+      <div class="go">进入会员端 →</div>
+    </a>
+    <a class="card" href="./merchant/">
+      <div class="icon i-merchant">🏪</div>
+      <h2>商户助手</h2>
+      <p>门店工作台 / 订单核销 / 摊位租用购买 / 投诉处理<br />演示账号：haidilao / 123456</p>
+      <div class="go">进入商户端 →</div>
+    </a>
+  </div>
+
+  <div class="hint">
+    本站为纯静态演示原型：数据保存在浏览器本地（localStorage），仅作功能演示，不作为生产系统。<br />
+    <b>商户端摊位购买</b>、投诉处理等演示链路均可在线体验；更换浏览器或清除缓存数据即还原初始演示态。
+  </div>
+
+  <footer>© 2026 泓盈商管会员系统 · GitHub Pages 演示</footer>
+</body>
 </html>

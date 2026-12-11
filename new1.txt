@@ -1,7 +1,0 @@
-const filters: FilterOption[] = [
-  { prop: 'areaName', label: '区域名称', type: 'input' },
-  { prop: 'status', label: '区域状态', type: 'select', options: [
-    { label: '启用', value: '启用' },
-    { label: '禁用', value: '禁用' },
-  ]},
-]
