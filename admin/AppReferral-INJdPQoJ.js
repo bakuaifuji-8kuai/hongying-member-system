@@ -1,0 +1,1 @@
+import{A as r}from"./AppCategory-DCQUkmbi.js";import{r as p}from"./appConfig-Bvdg-e-G.js";import{d as e,o,g as a,M as t}from"./index-CyOiyf1B.js";/* empty css               *//* empty css                */const u=e({__name:"AppReferral",setup(s){return(m,n)=>(o(),a(r,{apps:t(p)},null,8,["apps"]))}});export{u as default};

@@ -1,0 +1,1 @@
+import{A as o}from"./AppCategory-Du82G9bQ.js";import{t as p}from"./appConfig-f6pK23I_.js";import{d as r,o as t,g as a,M as e}from"./index-6LJc1ZBN.js";/* empty css               *//* empty css                */const u=r({__name:"AppTool",setup(s){return(m,n)=>(t(),a(o,{apps:e(p)},null,8,["apps"]))}});export{u as default};

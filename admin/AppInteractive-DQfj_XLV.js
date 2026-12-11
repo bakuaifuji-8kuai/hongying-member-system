@@ -1,0 +1,1 @@
+import{A as p}from"./AppCategory-Db8icNb8.js";import{i as e}from"./appConfig-CH4-HuGz.js";import{d as r,o as t,g as o,M as a}from"./index-CHGhq4Ic.js";/* empty css               *//* empty css                */const l=r({__name:"AppInteractive",setup(s){return(n,i)=>(t(),o(p,{apps:a(e)},null,8,["apps"]))}});export{l as default};

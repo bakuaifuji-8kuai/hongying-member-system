@@ -1,0 +1,1 @@
+import{A as p}from"./AppCategory-Du82G9bQ.js";import{a as o}from"./appConfig-f6pK23I_.js";import{d as r,o as a,g as e,M as t}from"./index-6LJc1ZBN.js";/* empty css               *//* empty css                */const l=r({__name:"AppCoupon",setup(s){return(n,m)=>(a(),e(p,{apps:t(o)},null,8,["apps"]))}});export{l as default};
