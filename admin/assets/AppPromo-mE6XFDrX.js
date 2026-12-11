@@ -1,1 +1,0 @@
-import{A as p}from"./AppCategory-DCQUkmbi.js";import{p as o}from"./appConfig-Bvdg-e-G.js";import{d as r,o as a,g as e,M as t}from"./index-CyOiyf1B.js";/* empty css               *//* empty css                */const l=r({__name:"AppPromo",setup(s){return(m,n)=>(a(),e(p,{apps:t(o)},null,8,["apps"]))}});export{l as default};

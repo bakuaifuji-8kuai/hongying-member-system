@@ -1,1 +1,0 @@
-import{A as p}from"./AppCategory-Db8icNb8.js";import{v as a}from"./appConfig-CH4-HuGz.js";import{d as o,o as e,g as r,M as t}from"./index-CHGhq4Ic.js";/* empty css               *//* empty css                */const l=o({__name:"AppVipManage",setup(s){return(n,m)=>(e(),r(p,{apps:t(a)},null,8,["apps"]))}});export{l as default};

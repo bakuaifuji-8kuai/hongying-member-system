@@ -1,0 +1,1 @@
+import{A as p}from"./AppCategory-DKlN9Eld.js";import{w as o}from"./appConfig-BzxqXShi.js";import{d as e,o as r,g as a,M as t}from"./index-C-GkZazG.js";/* empty css               *//* empty css                */const u=e({__name:"AppWelcome",setup(s){return(m,n)=>(r(),a(p,{apps:t(o)},null,8,["apps"]))}});export{u as default};

@@ -1,0 +1,1 @@
+import{A as p}from"./AppCategory-DKlN9Eld.js";import{b as o}from"./appConfig-BzxqXShi.js";import{d as r,o as t,g as a,M as e}from"./index-C-GkZazG.js";/* empty css               *//* empty css                */const l=r({__name:"AppPoint",setup(s){return(n,m)=>(t(),a(p,{apps:e(o)},null,8,["apps"]))}});export{l as default};

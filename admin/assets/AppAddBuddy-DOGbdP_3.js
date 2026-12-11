@@ -1,1 +1,0 @@
-import{A as p}from"./AppCategory-DCQUkmbi.js";import{d as o}from"./appConfig-Bvdg-e-G.js";import{d as r,o as a,g as e,M as t}from"./index-CyOiyf1B.js";/* empty css               *//* empty css                */const i=r({__name:"AppAddBuddy",setup(s){return(d,m)=>(a(),e(p,{apps:t(o)},null,8,["apps"]))}});export{i as default};

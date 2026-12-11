@@ -1,1 +1,0 @@
-import{A as p}from"./AppCategory-Du82G9bQ.js";import{i as e}from"./appConfig-f6pK23I_.js";import{d as r,o as t,g as o,M as a}from"./index-6LJc1ZBN.js";/* empty css               *//* empty css                */const l=r({__name:"AppInteractive",setup(s){return(n,i)=>(t(),o(p,{apps:a(e)},null,8,["apps"]))}});export{l as default};

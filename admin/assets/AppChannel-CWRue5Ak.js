@@ -1,1 +1,0 @@
-import{A as p}from"./AppCategory-Db8icNb8.js";import{c as o}from"./appConfig-CH4-HuGz.js";import{d as a,o as e,g as r,M as n}from"./index-CHGhq4Ic.js";/* empty css               *//* empty css                */const u=a({__name:"AppChannel",setup(t){return(s,m)=>(e(),r(p,{apps:n(o)},null,8,["apps"]))}});export{u as default};

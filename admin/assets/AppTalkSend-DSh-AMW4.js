@@ -1,1 +1,0 @@
-import{A as p}from"./AppCategory-Db8icNb8.js";import{e}from"./appConfig-CH4-HuGz.js";import{d as o,o as a,g as r,M as t}from"./index-CHGhq4Ic.js";/* empty css               *//* empty css                */const u=o({__name:"AppTalkSend",setup(s){return(n,m)=>(a(),r(p,{apps:t(e)},null,8,["apps"]))}});export{u as default};
