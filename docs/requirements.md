@@ -523,3 +523,51 @@
 自检结果：
 - 已完成：拆解 1-4 全部落地；merchant npx tsc -b 通过（0 错误）；member 本轮触碰文件类型正确（遗留错误仅剩 DecorationRenderer 历史类型问题，不影响 vite 构建）；gh-pages 推送 20a9b9e 后三端 js 资源 200；本地 mock-server 运行时页面仍优先真实接口
 - 有遗漏：无
+
+---
+
+需求 #9：门店经纬度与详细地址 + 会员端地图导航
+提出日期：2026-12-11
+状态：已完成
+
+需求原文：
+> 门店也是要增加经纬度填写与详细地址输入。并在会员小程序端显示地图图标，便于C端用户点击地图图标，可以调用起C端用户手机自带的地图功能，进行导航。理解需求，给我方案。
+
+规范化描述：
+- 功能背景：上一轮已给商业体节点加必填经纬度，但门店节点后台表单无经纬度与详细地址输入（10 家门店种子均无坐标）；会员端商铺详情地址行仅有装饰图标，无法导航。
+- 核心诉求：① 后台门店节点可填写经纬度（必填）与详细地址；② 会员端商铺详情显示可点击地图图标，调起手机自带地图 App 导航。
+- 约束条件：纯静态托管（COS/Pages），导航只能走地图 URI Scheme / H5 中转，无法用原生 SDK。
+
+需求拆解：
+1. [后台门店节点表单增加经纬度+详细地址] — 功能新增 — P0 — 验收：新增/编辑门店可填写并保存，详情面板回显
+2. [门店种子数据补全] — 数据 — P0 — 验收：admin 与 member 两份 orgSeed 及 OrgTree 内置树门店全部补齐坐标
+3. [会员端商铺详情地图导航] — 功能新增 — P0 — 验收：地址区可点击地图图标，弹地图选择（高德/腾讯/百度），移动端唤起对应 App
+4. [验证归档] — 验证 — P0 — 两端 build + Pages 同步 + 需求归档
+
+方案对比与选型
+
+现状快照：已有 商业体经纬度必填（表单+详情）、OrgNode 模型含 longitude/latitude/storeAddress 字段、ShopDetail 独立演示数据；不具备 门店级坐标录入、地图导航能力。
+
+方案对比：
+- 方案 A：地图 URI 跳转（点击图标 → ActionSheet 选高德/腾讯/百度 → H5 URI 唤起对应 App 导航）。优点：纯静态可用、免密钥、覆盖主流地图。缺点：未装 App 时落网页版。
+- 方案 B：单一直接跳高德。优点：简单。缺点：只覆盖高德用户。
+- 方案 C：内嵌高德 JS 地图组件。优点：页面内直接看图。缺点：需 key + 域名白名单，静态托管配置重。
+推荐方案：方案 A，理由：纯静态兼容、免密钥、多地图覆盖。
+最终选定：方案 A + 门店经纬度必填（用户 2026-12-11 拍板）
+
+改动范围：src/views/org/OrgTree.vue（门店表单/详情/内置树）、src/utils/orgSeed.ts、member-miniapp/src/utils/orgSeed.ts、member-miniapp/src/pages/ShopDetail.tsx
+不做什么：不做后台组织数据与商铺详情页数据联动打通（两者本为独立演示数据源）、不引入地图 SDK、不改商业体既有必填逻辑
+
+执行记录：
+- 2026-12-11：方案确认（A + 必填），进入编码
+- 2026-12-11：编码完成；member tsc 全绿；admin build 通过；gh-pages a169c94 生效
+
+改动清单：
+- src/views/org/OrgTree.vue — 修改 — OrgNode 加 storeAddress；门店表单加详细地址+经纬度（复用必填规则）；详情面板加详细地址/经纬度行；handleFormSubmit 透传；内置树 9 家门店补 storeAddress+坐标
+- src/utils/orgSeed.ts — 修改 — 10 家门店补经纬度（基于所属商业体坐标微偏移）
+- member-miniapp/src/utils/orgSeed.ts — 修改 — 同步 10 家门店坐标
+- member-miniapp/src/pages/ShopDetail.tsx — 修改 — ShopProfile 加经纬度、地址行升级为可点击（Navigation 图标+导航按钮）、ActionSheet 三地图选择、H5 URI 跳转（高德 navigation/腾讯 routeplan/百度 direction）
+
+自检结果：
+- 已完成：拆解 1-4 全部落地；member tsc 全绿；admin build 1m07s 通过；gh-pages a169c94 推送生效
+- 有遗漏：无

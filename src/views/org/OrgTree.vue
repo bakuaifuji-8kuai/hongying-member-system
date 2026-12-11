@@ -122,6 +122,10 @@
                 </el-descriptions-item>
                 <el-descriptions-item label="负责人">{{ selectedNode.manager || '-' }}</el-descriptions-item>
                 <el-descriptions-item label="联系电话">{{ selectedNode.phone || '-' }}</el-descriptions-item>
+                <el-descriptions-item label="详细地址" :span="2">{{ selectedNode.storeAddress || '-' }}</el-descriptions-item>
+                <el-descriptions-item label="经纬度" :span="2">
+                  {{ (selectedNode.longitude !== undefined && selectedNode.latitude !== undefined) ? `${selectedNode.longitude}, ${selectedNode.latitude}` : '-' }}
+                </el-descriptions-item>
               </template>
 
               <!-- 楼层特有 -->
@@ -280,6 +284,15 @@
           <el-form-item label="联系电话" prop="phone">
             <el-input v-model="formData.phone" placeholder="请输入联系电话" />
           </el-form-item>
+          <el-form-item label="详细地址" prop="storeAddress">
+            <el-input v-model="formData.storeAddress" placeholder="如：长沙市岳麓区河西商圈洋湖水街A座1F-01号" />
+          </el-form-item>
+          <el-form-item label="经度" prop="longitude">
+            <el-input-number v-model="formData.longitude" :min="-180" :max="180" :precision="6" :step="0.0001" placeholder="如：112.942100" style="width: 100%" />
+          </el-form-item>
+          <el-form-item label="纬度" prop="latitude">
+            <el-input-number v-model="formData.latitude" :min="-90" :max="90" :precision="6" :step="0.0001" placeholder="如：28.146200" style="width: 100%" />
+          </el-form-item>
         </template>
       </el-form>
       <template #footer>
@@ -312,6 +325,7 @@ interface OrgNode {
   leaseEnd?: string
   manager?: string
   phone?: string
+  storeAddress?: string
   // 楼层
   floorNo?: string
   area?: number
@@ -350,14 +364,14 @@ const treeData = ref<OrgNode[]>([
           {
             id: 'org-kaide-a-f1', label: '1F', type: 'floor', code: 'FL-A01-1F', status: 'active', floorNo: '1F', area: 1800,
             children: [
-              { id: 'org-kaide-a-f1-01', label: '洋湖水街-瑞幸咖啡', type: 'store', code: 'ST-001', status: 'active', businessType: '饮品甜点', leaseStart: '2025-01-15', leaseEnd: '2027-01-14', manager: '张伟', phone: '400-888-0001', createTime: '2025-01-15 09:00:00' },
-              { id: 'org-kaide-a-f1-02', label: '洋湖水街-喜茶', type: 'store', code: 'ST-003', status: 'active', businessType: '饮品甜点', leaseStart: '2025-05-20', leaseEnd: '2027-05-19', manager: '王芳', phone: '400-888-0003', createTime: '2025-05-20 08:30:00' },
+              { id: 'org-kaide-a-f1-01', label: '洋湖水街-瑞幸咖啡', type: 'store', code: 'ST-001', status: 'active', businessType: '饮品甜点', leaseStart: '2025-01-15', leaseEnd: '2027-01-14', manager: '张伟', phone: '400-888-0001', storeAddress: '长沙市岳麓区河西商圈洋湖水街A座1F-01号', longitude: 112.9418, latitude: 28.1465, createTime: '2025-01-15 09:00:00' },
+              { id: 'org-kaide-a-f1-02', label: '洋湖水街-喜茶', type: 'store', code: 'ST-003', status: 'active', businessType: '饮品甜点', leaseStart: '2025-05-20', leaseEnd: '2027-05-19', manager: '王芳', phone: '400-888-0003', storeAddress: '长沙市岳麓区河西商圈洋湖水街A座1F-03号', longitude: 112.9424, latitude: 28.146, createTime: '2025-05-20 08:30:00' },
             ]
           },
           {
             id: 'org-kaide-a-f2', label: '2F', type: 'floor', code: 'FL-A01-2F', status: 'active', floorNo: '2F', area: 2200,
             children: [
-              { id: 'org-kaide-a-f2-01', label: '洋湖水街-海底捞火锅', type: 'store', code: 'ST-002', status: 'active', businessType: '火锅烧烤', leaseStart: '2025-03-15', leaseEnd: '2026-09-14', manager: '李娜', phone: '400-888-0002', createTime: '2025-03-15 10:00:00' },
+              { id: 'org-kaide-a-f2-01', label: '洋湖水街-海底捞火锅', type: 'store', code: 'ST-002', status: 'active', businessType: '火锅烧烤', leaseStart: '2025-03-15', leaseEnd: '2026-09-14', manager: '李娜', phone: '400-888-0002', storeAddress: '长沙市岳麓区河西商圈洋湖水街A座2F-01号', longitude: 112.9419, latitude: 28.1463, createTime: '2025-03-15 10:00:00' },
             ]
           }
         ]
@@ -368,8 +382,8 @@ const treeData = ref<OrgNode[]>([
           {
             id: 'org-kaide-b-f1', label: '1F', type: 'floor', code: 'FL-B01-1F', status: 'active', floorNo: '1F', area: 2000,
             children: [
-              { id: 'org-kaide-b-f1-01', label: '洋湖水街-屈臣氏', type: 'store', code: 'ST-006', status: 'active', businessType: '美妆护肤', leaseStart: '2025-02-01', leaseEnd: '2027-01-31', manager: '赵磊', phone: '400-888-0006', createTime: '2025-02-01 09:00:00' },
-              { id: 'org-kaide-b-f1-02', label: '洋湖水街-优衣库', type: 'store', code: 'ST-007', status: 'active', businessType: '服饰鞋包', leaseStart: '2025-04-01', leaseEnd: '2027-03-31', manager: '孙丽', phone: '400-888-0007', createTime: '2025-04-01 09:00:00' },
+              { id: 'org-kaide-b-f1-01', label: '洋湖水街-屈臣氏', type: 'store', code: 'ST-006', status: 'active', businessType: '美妆护肤', leaseStart: '2025-02-01', leaseEnd: '2027-01-31', manager: '赵磊', phone: '400-888-0006', storeAddress: '长沙市岳麓区河西商圈洋湖水街B座1F-06号', longitude: 112.9426, latitude: 28.1461, createTime: '2025-02-01 09:00:00' },
+              { id: 'org-kaide-b-f1-02', label: '洋湖水街-优衣库', type: 'store', code: 'ST-007', status: 'active', businessType: '服饰鞋包', leaseStart: '2025-04-01', leaseEnd: '2027-03-31', manager: '孙丽', phone: '400-888-0007', storeAddress: '长沙市岳麓区河西商圈洋湖水街B座1F-07号', longitude: 112.9428, latitude: 28.1464, createTime: '2025-04-01 09:00:00' },
             ]
           }
         ]
@@ -386,8 +400,8 @@ const treeData = ref<OrgNode[]>([
           {
             id: 'org-bixiang-a-f1', label: '1F', type: 'floor', code: 'FL-C01-1F', status: 'active', floorNo: '1F', area: 1500,
             children: [
-              { id: 'org-bixiang-a-f1-01', label: '天心阁古玩城-吉野家', type: 'store', code: 'ST-004', status: 'active', businessType: '快餐小吃', leaseStart: '2025-07-01', leaseEnd: '2026-06-30', manager: '刘强', phone: '400-888-0004', createTime: '2025-07-01 14:00:00' },
-              { id: 'org-bixiang-a-f1-02', label: '天心阁古玩城-CoCo都可茶饮', type: 'store', code: 'ST-005', status: 'closed', businessType: '饮品甜点', leaseStart: '2025-09-10', leaseEnd: '2026-03-09', manager: '陈静', phone: '400-888-0005', createTime: '2025-09-10 11:00:00' },
+              { id: 'org-bixiang-a-f1-01', label: '天心阁古玩城-吉野家', type: 'store', code: 'ST-004', status: 'active', businessType: '快餐小吃', leaseStart: '2025-07-01', leaseEnd: '2026-06-30', manager: '刘强', phone: '400-888-0004', storeAddress: '长沙市天心区白沙路天心阁古玩城A栋1F-04号', longitude: 112.9826, latitude: 28.1834, createTime: '2025-07-01 14:00:00' },
+              { id: 'org-bixiang-a-f1-02', label: '天心阁古玩城-CoCo都可茶饮', type: 'store', code: 'ST-005', status: 'closed', businessType: '饮品甜点', leaseStart: '2025-09-10', leaseEnd: '2026-03-09', manager: '陈静', phone: '400-888-0005', storeAddress: '长沙市天心区白沙路天心阁古玩城A栋1F-05号', longitude: 112.9831, latitude: 28.1829, createTime: '2025-09-10 11:00:00' },
             ]
           }
         ]
@@ -404,8 +418,8 @@ const treeData = ref<OrgNode[]>([
           {
             id: 'org-taiping-a-f1', label: '1F', type: 'floor', code: 'FL-T01-1F', status: 'active', floorNo: '1F', area: 1200,
             children: [
-              { id: 'org-taiping-a-f1-01', label: '太平老街-茶颜悦色', type: 'store', code: 'ST-T01', status: 'active', businessType: '饮品甜点', leaseStart: '2025-03-01', leaseEnd: '2027-02-28', manager: '周敏', phone: '400-888-0101', createTime: '2025-03-01 10:00:00' },
-              { id: 'org-taiping-a-f1-02', label: '太平老街-文和友臭豆腐', type: 'store', code: 'ST-T02', status: 'active', businessType: '快餐小吃', leaseStart: '2025-04-15', leaseEnd: '2027-04-14', manager: '李强', phone: '400-888-0102', createTime: '2025-04-15 09:30:00' },
+              { id: 'org-taiping-a-f1-01', label: '太平老街-茶颜悦色', type: 'store', code: 'ST-T01', status: 'active', businessType: '饮品甜点', leaseStart: '2025-03-01', leaseEnd: '2027-02-28', manager: '周敏', phone: '400-888-0101', storeAddress: '长沙市天心区太平街主街1F-01号', longitude: 112.9756, latitude: 28.1952, createTime: '2025-03-01 10:00:00' },
+              { id: 'org-taiping-a-f1-02', label: '太平老街-文和友臭豆腐', type: 'store', code: 'ST-T02', status: 'active', businessType: '快餐小吃', leaseStart: '2025-04-15', leaseEnd: '2027-04-14', manager: '李强', phone: '400-888-0102', storeAddress: '长沙市天心区太平街主街1F-08号', longitude: 112.9761, latitude: 28.1945, createTime: '2025-04-15 09:30:00' },
             ]
           }
         ]
@@ -517,7 +531,7 @@ const defaultFormData = () => ({
   id: '', label: '', type: 'store' as OrgNode['type'],
   code: '', status: 'active' as OrgNode['status'],
   businessType: '', leaseStart: '', leaseEnd: '',
-  manager: '', phone: '', floorNo: '', area: undefined as number | undefined,
+  manager: '', phone: '', storeAddress: '', floorNo: '', area: undefined as number | undefined,
   buildingNo: '', floorCount: undefined as number | undefined, address: '',
   longitude: undefined as number | undefined, latitude: undefined as number | undefined,
   leaseRange: [] as string[], createTime: now()
@@ -621,6 +635,9 @@ function handleFormSubmit() {
       node.leaseEnd = formData.leaseRange?.[1] || formData.leaseEnd || ''
       node.manager = formData.manager || undefined
       node.phone = formData.phone || undefined
+      node.storeAddress = formData.storeAddress || undefined
+      node.longitude = formData.longitude
+      node.latitude = formData.latitude
     }
     if (formData.type === 'floor') {
       node.floorNo = formData.floorNo; node.area = formData.area

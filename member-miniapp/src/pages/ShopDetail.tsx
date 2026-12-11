@@ -9,8 +9,9 @@
  */
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { ActionSheet } from 'antd-mobile'
 import { ChevronLeft, Phone, MapPin, Clock, UtensilsCrossed,
-  Star, Ticket, CalendarDays, ChefHat, BookOpen, Flag } from 'lucide-react'
+  Star, Ticket, CalendarDays, ChefHat, BookOpen, Flag, Navigation } from 'lucide-react'
 
 // ========== 类型 ==========
 interface ShopDish { id: string; name: string; price: number; image: string; desc: string }
@@ -18,6 +19,8 @@ interface ShopProfile {
   name: string; phone: string; dialNumber: string; address: string; businessHours: string
   avgCost: number; status: 'online' | 'offline'; cuisines: string[]
   logo: string; banner: string; story: string; dishes: ShopDish[]
+  /** 门店经纬度（后台组织架构维护），用于调起手机地图导航 */
+  longitude?: number; latitude?: number
 }
 interface ShopCoupon { id: string; title: string; discount: string; tag: string }
 interface ShopActivity { id: string; title: string; date: string; status: string }
@@ -34,6 +37,7 @@ function seedShop(): ShopProfile {
     phone: '0731-88888888',
     dialNumber: '073188888888',
     address: '湖南省长沙市岳麓区岳麓大道 88 号泓盈·洋湖公寓 8 栋 2 层',
+    longitude: 112.9412, latitude: 28.1455,
     businessHours: '10:00 - 22:00',
     avgCost: 88,
     status: 'online',
@@ -80,6 +84,29 @@ export default function ShopDetail() {
   const online = shop.status === 'online'
   const bannerBg = shop.banner ? shop.banner : 'linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%)'
 
+  // ===== 地图导航：调起手机自带地图 App（高德/腾讯/百度 H5 URI，纯静态无需密钥） =====
+  const [mapSheetVisible, setMapSheetVisible] = useState(false)
+  const hasCoord = shop.longitude !== undefined && shop.latitude !== undefined
+
+  function openMapNav(app: string) {
+    const lng = shop.longitude!
+    const lat = shop.latitude!
+    const name = encodeURIComponent(shop.name)
+    const url =
+      app === 'amap'
+        ? `https://uri.amap.com/navigation?to=${lng},${lat},${name}&mode=car&src=hongying&callnative=1`
+        : app === 'qq'
+          ? `https://apis.map.qq.com/uri/v1/routeplan?type=drive&to=${name}&tocoord=${lat},${lng}&referer=hongying`
+          : `https://api.map.baidu.com/direction?destination=latlng:${lat},${lng}|name:${name}&mode=driving&region=长沙&output=html&src=hongying`
+    window.location.href = url
+  }
+
+  const mapActions = [
+    { text: '高德地图', key: 'amap' },
+    { text: '腾讯地图', key: 'qq' },
+    { text: '百度地图', key: 'baidu' },
+  ]
+
   return (
     <div className="page shop-detail">
       {/* 顶部返回 */}
@@ -123,12 +150,15 @@ export default function ShopDetail() {
           </span>
         </div>
 
-        <div className="sd-info-row">
+        <div className="sd-info-row" onClick={() => hasCoord && setMapSheetVisible(true)}>
           <div className="sd-info-icon"><MapPin size={16} /></div>
           <div className="sd-info-text">
             <div className="sd-info-label">门店地址</div>
             <div className="sd-info-val">{shop.address || '未设置'}</div>
           </div>
+          {hasCoord && (
+            <span className="sd-nav-btn"><Navigation size={13} fill="currentColor" /> 导航</span>
+          )}
         </div>
 
         <a href={`tel:${shop.dialNumber || shop.phone || ''}`} className="sd-info-row sd-call">
@@ -219,6 +249,16 @@ export default function ShopDetail() {
       {/* 底部安全区 */}
       <div className="sd-safe" />
 
+      {/* 地图导航选择（高德/腾讯/百度，调起手机地图 App） */}
+      <ActionSheet
+        visible={mapSheetVisible}
+        actions={mapActions}
+        extra="选择地图导航到门店"
+        cancelText="取消"
+        onAction={(node) => { setMapSheetVisible(false); openMapNav(String(node.key)) }}
+        onClose={() => setMapSheetVisible(false)}
+      />
+
       {/* 样式 */}
       <style>{`
         .shop-detail { min-height: 100vh; padding-bottom: 24px; background: #f8fafc; position: relative; }
@@ -263,6 +303,10 @@ export default function ShopDetail() {
         .sd-status { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
         .sd-status.online { background: #dcfce7; color: #16a34a; }
         .sd-status.offline { background: #fef3c7; color: #d97706; }
+        .sd-nav-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px;
+          border-radius: 999px; font-size: 12px; font-weight: 600; flex-shrink: 0;
+          background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff;
+          box-shadow: 0 2px 8px rgba(99, 102, 241, .35); }
         .sd-call-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px;
           background: #16a34a; color: #fff; border-radius: 999px; font-size: 11px; font-weight: 600; flex-shrink: 0; }
 
