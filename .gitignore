@@ -50,6 +50,9 @@ temp-docs/
 temp-docs-extracted/
 .backup/
 screenshots/
+# 文档系统截图为交付物，需要入库（覆盖上面的临时截图忽略规则）
+!docs/screenshots/
+!docs/screenshots/**
 
 mock-server/mock-data.json
 
